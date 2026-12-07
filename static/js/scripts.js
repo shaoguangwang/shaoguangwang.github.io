@@ -1,6 +1,6 @@
 const content_dir = 'contents/';
 const config_file = 'config.yml';
-const section_names = ['home', 'publications', 'background', 'service', 'memberships', 'awards'];
+const section_names = ['home', 'publications', 'news', 'background', 'awards', 'service', 'memberships'];
 
 window.addEventListener('DOMContentLoaded', () => {
     // Keep the current section visible in navigation as the page scrolls.
