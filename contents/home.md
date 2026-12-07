@@ -6,9 +6,9 @@ I got my MPhil degree in Artificial Intelligence from The Hong Kong University o
 
 My research focuses on **multimodal and embodied intelligence**, with an emphasis on making AI systems **efficient, adaptive, and reliable**. My work spans three interconnected areas:
 
-1. <span class="research-emoji" aria-hidden="true">🎬</span> **Long video understanding** — developing token-efficient methods for keyframe selection and multimodal reasoning in video question answering.
-2. <span class="research-emoji" aria-hidden="true">🤖</span> **Vision-Language-Action models for embodied AI** — developing methods for **long-horizon and multi-task robotic manipulation**.
-3. <span class="research-emoji" aria-hidden="true">🔬</span> **AI for Science** — applying multimodal and agentic methods to scientific-discovery problems.
+1. <span class="research-emoji" aria-hidden="true">🎬</span> **Multimodal AI** — developing efficient and adaptive methods for multimodal understanding and reasoning, with a particular focus on long video understanding.
+2. <span class="research-emoji" aria-hidden="true">🤖</span> **Physical AI** — connecting perception, reasoning, and action through Vision-Language-Action models, with a focus on long-horizon and multi-task robotic manipulation.
+3. <span class="research-emoji" aria-hidden="true">🔬</span> **AI for Science** — exploring multimodal models and AI agents for scientific reasoning and discovery.
 
 ##### News
 <div class="news-container">
