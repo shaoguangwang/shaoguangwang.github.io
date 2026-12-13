@@ -1,4 +1,4 @@
-##### Education
+### Education
 <div class="education-item">
     <div class="edu-logo">
         <img src="static/assets/img/hkust_logo.png" alt="HKUST Logo">
@@ -24,7 +24,7 @@
     </div>
 </div>
 
-##### Internship Experience
+### Internship Experience
 
 <div class="education-item internship-item">
     <a class="edu-logo" href="https://ai2robotics.com/en/" target="_blank" rel="noopener noreferrer" aria-label="Visit AI² Robotics website">

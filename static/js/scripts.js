@@ -3,32 +3,53 @@ const config_file = 'config.yml';
 const section_names = ['home', 'publications', 'news', 'background', 'awards', 'service', 'memberships'];
 
 window.addEventListener('DOMContentLoaded', () => {
-    // Keep the current section visible in navigation as the page scrolls.
-    const navigationLinks = [...document.querySelectorAll('#navbarResponsive .nav-link')];
-    function activateSection(id) {
-        navigationLinks.forEach((link) => {
-            const active = link.getAttribute('href') === '#' + id;
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+    const links = [...document.querySelectorAll('#navbarResponsive .nav-link')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const menuButton = document.querySelector('.navbar-toggler');
+
+    function highlightSection() {
+        const marker = Math.max(95, window.innerHeight * 0.22);
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        const current = atEnd ? sections.at(-1) :
+            sections.filter(section => section.getBoundingClientRect().top <= marker).at(-1) || sections[0];
+        for (const link of links) {
+            const active = link.hash === '#' + current.id;
             link.classList.toggle('active', active);
             if (active) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
-        });
+        }
     }
-    activateSection('home');
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) activateSection(entry.target.dataset.navSection || entry.target.id);
-        });
-    }, {rootMargin: '-18% 0px -72% 0px', threshold: 0});
-    document.querySelectorAll('body > section, .community-grid > section').forEach((section) => sectionObserver.observe(section));
 
-    // Collapse responsive navbar when a nav link is clicked.
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    document.querySelectorAll('#navbarResponsive .nav-link').forEach((navItem) => {
-        navItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
+    window.addEventListener('scroll', highlightSection, {passive: true});
+    new ResizeObserver(highlightSection).observe(document.querySelector('main'));
+    for (const link of links) {
+        link.addEventListener('click', event => {
+            if (menuButton.getAttribute('aria-expanded') === 'true') menuButton.click();
+            if (link.hash === '#home') {
+                event.preventDefault();
+                history.replaceState(null, '', '#home');
+                window.scrollTo({ top: 0 });
             }
         });
+    }
+
+    const filterBar = document.querySelector('.paper-filters');
+    function filterPapers(area) {
+        let count = 0;
+        for (const option of filterBar.querySelectorAll('button')) {
+            option.setAttribute('aria-pressed', String(option.dataset.filter === area));
+        }
+        for (const paper of document.querySelectorAll('.pub-item')) {
+            paper.hidden = area !== 'all' && paper.dataset.area !== area;
+            if (!paper.hidden) count++;
+        }
+        document.getElementById('paper-count').textContent = count + ' publications shown';
+    }
+    filterBar.addEventListener('click', event => {
+        const option = event.target.closest('button');
+        if (option) filterPapers(option.dataset.filter);
     });
 
     // Event delegation also covers figures loaded asynchronously from Markdown.
@@ -77,6 +98,9 @@ window.addEventListener('DOMContentLoaded', () => {
             .then((response) => response.text())
             .then((markdown) => {
                 document.getElementById(name + '-md').innerHTML = marked.parse(markdown);
+                if (name === 'publications') {
+                    filterPapers(filterBar.querySelector('[aria-pressed="true"]').dataset.filter);
+                }
             })
             .then(() => MathJax.typeset())
             .catch((error) => console.error(`Failed to load ${name}.md:`, error));
