@@ -75,6 +75,24 @@
 </div>
 
 <!-- Publication 5 -->
+<div class="pub-item" id="xia">
+    <div class="pub-content">
+        <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.31903" target="_blank" rel="noopener noreferrer">Beyond Expert Replay: Cross-Instruction Anchoring for Continual Vision-Language-Action Learning</a></h3>
+        <div class="pub-authors">
+            Ziyang Chen*, Dehua Chen*, <strong>Shaoguang WANG</strong>, Xu Yan, Hao Huang, Tao Chen
+        </div>
+        <div class="pub-venue">arXiv preprint, 2026</div>
+        <div class="pub-links">
+            <a href="https://arxiv.org/abs/2611.31903" class="link-btn" target="_blank" rel="noopener">Paper</a>
+        </div>
+        <p class="pub-desc">XIA pairs past instructions with current observations to reduce forgetting in VLA models without storing additional expert demonstrations.</p>
+    </div>
+    <button class="pub-media paper-figure-trigger" type="button" data-figure-title="Cross-Instruction Anchoring (XIA)" aria-label="Enlarge figure: Cross-Instruction Anchoring">
+        <img src="static/assets/img/xia-overview.png" alt="XIA matches the current policy’s responses to those of a frozen teacher on past instructions paired with current observations.">
+    </button>
+</div>
+
+<!-- Publication 6 -->
 <div class="pub-item">
     <div class="pub-content">
         <h3 class="pub-title"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/b432bc78522b3230f30f16e7c0f3ab98-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Logic-in-Frames: Dynamic Keyframe Search via Visual Semantic-Logical Verification for Long Video Understanding</a></h3>
@@ -93,7 +111,7 @@
     </button>
 </div>
 
-<!-- Publication 6 -->
+<!-- Publication 7 -->
 <div class="pub-item">
     <div class="pub-content">
         <h3 class="pub-title"><a href="https://arxiv.org/pdf/2608.22400v1" target="_blank" rel="noopener noreferrer">Diagnosing and Narrowing the Simulation-to-Real Gap in Powder X-ray Diffraction with a Wet–Dry Agentic Loop</a></h3>
@@ -112,7 +130,7 @@
     </button>
 </div>
 
-<!-- Publication 7 -->
+<!-- Publication 8 -->
 <div class="pub-item">
     <div class="pub-content">
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2502.16861" target="_blank" rel="noopener noreferrer">A Survey of fMRI to Image Reconstruction</a></h3>
