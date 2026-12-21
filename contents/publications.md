@@ -15,7 +15,7 @@
         </div>
         <p class="pub-desc">Introduces query-guided keyframe selection for long video question answering without additional training.</p>
     </div>
-    <button class="pub-media paper-figure-trigger" type="button" data-figure-title="Q-Gate" aria-label="Enlarge figure: Q-Gate">
+    <button class="pub-media paper-figure-trigger" type="button" data-figure-title="Q-Gate" data-mobile-src="qgate/framework.png" aria-label="Enlarge figure: Q-Gate">
         <img src="static/assets/img/acmmm.jpg" alt="Q-Gate">
     </button>
 </div>
@@ -37,7 +37,7 @@
         </div>
         <p class="pub-desc">Reduces redundant frames and uses semantic graphs to improve the efficiency of long video question answering.</p>
     </div>
-    <button class="pub-media paper-figure-trigger" type="button" data-figure-title="Less is More" aria-label="Enlarge figure: Less is More">
+    <button class="pub-media paper-figure-trigger" type="button" data-figure-title="Less is More" data-mobile-src="static/assets/afp/framework.png" aria-label="Enlarge figure: Less is More">
         <img src="static/assets/img/less_is_more_figure.png" alt="Less is More">
     </button>
 </div>
